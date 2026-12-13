@@ -34,7 +34,14 @@ async function profile() {
   byId('edu').innerHTML=timeline(me.education||[]);
   byId('skills').innerHTML=chips([...(me.languages||[]), ...me.stack,...(me.soft||[])]);
   byId('svc').innerHTML=me.services.map((s,i)=>`<article><span>${String(i+1).padStart(2,'0')}</span><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></article>`).join('');
-  byId('contact-list').innerHTML=me.contacts.map((c,i)=>`<div>
+  const socials=me.socials||[];
+  byId('social-list').innerHTML=socials.map(s=>`<a class="social" data-network="${esc(s.id)}" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">
+    <span class="social-icon"><svg aria-hidden="true"><use href="#${esc(s.id)}"/></svg></span>
+    <span class="social-text"><b>${esc(s.label)}</b><span>${esc(s.value)}</span></span>
+    ${arrow}
+  </a>`).join('');
+  const contacts=[...socials.filter(s=>s.id==='telegram'),...me.contacts];
+  byId('contact-list').innerHTML=contacts.map((c,i)=>`<div>
     <a ${c.url?`href="${esc(c.url)}" target="_blank" rel="noopener"`:''}><b>${esc(c.label)} ${c.url?arrow:''}</b><span>${esc(c.value)}</span></a>
     <button class="icon" aria-label="Копировать ${esc(c.label)}" data-index="${i}"><svg><use href="#copy"/></svg></button>
     <small role="status"></small></div>`).join('');
@@ -47,7 +54,7 @@ async function profile() {
       selection.selectAllChildren(button.previousElementSibling.lastElementChild);
     };
     try {
-      if(navigator.clipboard) await navigator.clipboard.writeText(me.contacts[button.dataset.index].value);
+      if(navigator.clipboard) await navigator.clipboard.writeText(contacts[button.dataset.index].value);
       else {
         select();
         if(!document.execCommand('copy')) throw Error();
@@ -110,12 +117,18 @@ views.forEach((button,index)=>button.onclick=()=>{
   }
 });
 
+// Restore deep links after the project grid and local fonts have settled.
+const initialHash=location.hash;
+if(initialHash) document.documentElement.style.scrollBehavior='auto';
 Promise.all([
   profile().catch(()=>byId('contact-list').innerHTML='<a href="https://github.com/0oda0">GitHub ↗</a>'),
   projects().catch(()=>list.textContent='Не удалось загрузить проекты. Обновите страницу.')
 ]).then(()=>{
-  reveal('.cv>div, #svc article, #about p');
-  if(location.hash && window.scrollY===0) byId(location.hash.slice(1))?.scrollIntoView({behavior:'instant'});
+  reveal('.social, .cv>div, #svc article, #about p');
+  if(initialHash) document.fonts.ready.then(()=>{
+    if(location.hash===initialHash) byId(initialHash.slice(1))?.scrollIntoView({behavior:'instant'});
+    document.documentElement.style.removeProperty('scroll-behavior');
+  });
 });
 const bear=byId('bear');
 if (window.WebGL2RenderingContext && bear.getContext('webgl2',{alpha:true,antialias:true})) {

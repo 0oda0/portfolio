@@ -221,3 +221,51 @@ h3 {overflow-wrap:anywhere;font-size:clamp(26px,2.4vw,36px);font-weight:630}
   .cover:after {content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#ffffff26 46%,transparent 60%);transform:translateX(-110%);pointer-events:none}
   .proj:hover .cover:after {transform:translateX(110%);transition:transform 1.1s var(--ease)}
 }
+
+/* Ссылки на публичные профили */
+#social-list {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:36px}
+.social {
+  display:grid;grid-template-columns:1fr auto;align-items:center;gap:32px 12px;
+  padding:clamp(20px,1.8vw,28px);border:1px solid var(--line);border-radius:24px;
+  background:var(--panel);transition:transform .55s var(--ease),border-color .25s,box-shadow .45s;
+}
+.social-icon {width:52px;height:52px;display:grid;place-items:center;background:var(--brand);border-radius:16px;color:white;transition:transform .55s var(--ease)}
+.social-icon svg {width:30px;height:30px}
+.social>svg {grid-area:1/2;align-self:start;margin-top:4px;transition:transform .55s var(--ease)}
+.social-text {display:grid;grid-column:1/-1;gap:3px}
+.social-text b {font-weight:620;font-size:clamp(24px,2vw,30px);letter-spacing:-.05em}
+.social-text span {font-size:clamp(14px,1.1vw,16px);color:var(--soft);letter-spacing:-.02em;overflow-wrap:anywhere}
+[data-network=vk] {--brand:#0679ff}
+[data-network=telegram] {--brand:#179bd8}
+[data-network=tiktok] {--brand:#121117}
+[data-network=tiktok] .social-icon svg {filter:drop-shadow(-1.5px -1px #25f4ee) drop-shadow(1.5px 1px #fe2c55)}
+[data-network=instagram] {--brand:linear-gradient(35deg,#ffb537 6%,#f33164 44%,#a531c4 78%,#5841d7)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+  .social:hover {transform:translateY(-5px);box-shadow:var(--shadow);border-color:var(--accent)}
+  .social:hover .social-icon {transform:rotate(-8deg) scale(1.07)}
+  .social:hover>svg {transform:translate(3px,-3px)}
+}
+#contact-list {column-gap:5%;justify-content:space-between}
+@media(max-width:1110px) {
+  #social-list {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .social {gap:18px}
+  #contact-list {flex-wrap:wrap;row-gap:32px}
+}
+@media(min-width:801px) and (max-width:920px) {
+  .topbar nav {gap:18px;left:46%;font-size:15px}
+}
+@media(max-width:800px) {
+  #contact-list {justify-content:stretch}
+}
+@media(max-width:640px) {
+  #social-list {grid-template-columns:1fr;gap:12px;margin-top:26px}
+  .social {grid-template-columns:auto minmax(0,1fr) auto;gap:14px;padding:18px;border-radius:20px}
+  .social-icon {width:46px;height:46px;border-radius:14px}
+  .social-text {grid-column:2;gap:0}
+  .social-text b {font-size:21px}
+  .social>svg {grid-area:1/3;align-self:center;margin:0}
+}
+@media(max-width:360px) {
+  .social {gap:10px;padding:14px}
+  .social-text span {font-size:13px}
+}

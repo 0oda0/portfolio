@@ -46,7 +46,7 @@
   {
    "label": "Все ссылки",
    "value": "myurls.co/mishkaobnimashka",
-   "url": "http://myurls.co/mishkaobnimashka"
+   "url": "https://myurls.co/mishkaobnimashka"
   },
   {
    "label": "GitHub",
@@ -107,5 +107,31 @@
  "soft": [
   "Коммуникабельность",
   "Быстро учусь новому"
+ ],
+ "socials": [
+  {
+   "id": "vk",
+   "label": "ВКонтакте",
+   "value": "@obnimashkiotmishki",
+   "url": "https://vk.ru/obnimashkiotmishki"
+  },
+  {
+   "id": "telegram",
+   "label": "Telegram",
+   "value": "@obnimashkiotmishki",
+   "url": "https://t.me/obnimashkiotmishki"
+  },
+  {
+   "id": "tiktok",
+   "label": "TikTok",
+   "value": "@obnimashki_ot_mishki",
+   "url": "https://www.tiktok.com/@obnimashki_ot_mishki"
+  },
+  {
+   "id": "instagram",
+   "label": "Instagram",
+   "value": "@obnimashki_ot_mishki",
+   "url": "https://www.instagram.com/obnimashki_ot_mishki/"
+  }
  ]
 }

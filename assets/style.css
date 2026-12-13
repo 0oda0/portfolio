@@ -46,11 +46,8 @@ h1,h2,h3 {font-weight:680;line-height:1.1;letter-spacing:-.045em;text-wrap:balan
 .icon:hover {background:var(--tint);color:var(--accent)}
 .icon:active {transform:scale(.92)}
 @media(prefers-reduced-motion:no-preference) {
-  @view-transition {navigation:auto}
-  ::view-transition-old(root) {animation:exit .23s ease-in both}
-  ::view-transition-new(root) {animation:enter .42s var(--ease) both}
+  .shell main {animation:enter .5s var(--ease) both}
 }
-@keyframes exit {to {opacity:0}}
 @keyframes enter {from {opacity:0;transform:translateY(12px)}}
 @media(prefers-reduced-motion:reduce) {
   html {scroll-behavior:auto}

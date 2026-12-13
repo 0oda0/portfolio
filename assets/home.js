@@ -104,8 +104,10 @@ views.forEach((button,index)=>button.onclick=()=>{
     list.classList.toggle('rows',index===1);
     views.forEach(b=>b.setAttribute('aria-pressed',b===button));
   };
-  if(document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(change);
-  else change();
+  change();
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    list.animate([{opacity:.45,translate:'0 12px'},{opacity:1,translate:'0 0'}],{duration:420,easing:'cubic-bezier(.16,1,.3,1)'});
+  }
 });
 
 Promise.all([

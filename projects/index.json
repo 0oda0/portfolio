@@ -1,9 +1,18 @@
 {
  "projects": [
+  "mishka-helper",
+  "hsk-learn",
   "studio-booking",
+  "sidedash",
+  "worktrack",
   "dailytimer",
   "ford-diagnostics",
+  "bdui-academy",
+  "time-doctor",
   "task-tracker",
-  "hsk-learn"
+  "doccompare",
+  "dna-detailing",
+  "tech-practic",
+  "mgui"
  ]
 }
